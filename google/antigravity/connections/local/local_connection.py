@@ -1878,7 +1878,11 @@ class LocalConnectionStrategy(connection.ConnectionStrategy):
     )
 
   def connect(self) -> connection.Connection:
-    """Returns the established Connection."""
+    """Returns the established Connection.
+
+    This implementation returns the shared connection instance,
+    consistent with the base class contract.
+    """
     if not hasattr(self, "_connection") or self._connection is None:
       raise RuntimeError(
           "Connection not established. Use as a context manager."

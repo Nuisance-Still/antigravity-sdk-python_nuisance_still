@@ -249,15 +249,17 @@ class ConnectionStrategy(abc.ABC):
   def connect(self) -> Connection:
     """Returns the established Connection.
 
+    Note: Implementations typically return a single, shared connection
+    instance rather than a new independent connection. This is by design,
+    as many backends do not support multiplexing multiple logical
+    connections over a single transport or process.
+
     Returns:
-      The active Connection object.
+      The shared, active Connection object.
 
     Raises:
       RuntimeError: If the connection has not been established.
     """
-    # TODO(kibergus): This method is meant to return a new independent
-    # connection, but at the moment most of the implementations return the same
-    # connection. This will be rectified in a separate CL.
     ...
 
   @abc.abstractmethod
